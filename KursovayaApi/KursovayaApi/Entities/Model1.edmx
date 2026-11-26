@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <edmx:Runtime>
+    <edmx:StorageModels>
+      <Schema Namespace="KursModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Apartments_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Number" Type="nvarchar" Nullable="false" MaxLength="10" />
+          <Property Name="Area" Type="decimal" Nullable="false" Precision="8" Scale="2" />
+          <Property Name="Residents" Type="int" Nullable="false" />
+          <Property Name="Owner" Type="nvarchar" Nullable="false" MaxLength="100" />
+          <Property Name="Tenants" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Users_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" Nullable="false" MaxLength="14" />
+          <Property Name="PasswordHash" Type="nvarchar" Nullable="false" MaxLength="64" />
+          <Property Name="Role" Type="nvarchar" Nullable="false" MaxLength="20" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="ApartmentId" Type="int" />
+        </EntityType>
+        <EntityType Name="Resources_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="50" />
+          <Property Name="Unit" Type="nvarchar" Nullable="false" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Meters_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ApartmentId" Type="int" Nullable="false" />
+          <Property Name="ResourceId" Type="int" Nullable="false" />
+          <Property Name="SerialNumber" Type="nvarchar" Nullable="false" MaxLength="30" />
+          <Property Name="InstallDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Readings_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MeterId" Type="int" Nullable="false" />
+          <Property Name="ReadingDate" Type="date" Nullable="false" />
+          <Property Name="Value" Type="decimal" Nullable="false" Precision="12" Scale="3" />
+        </EntityType>
+        <EntityType Name="Tariffs_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ResourceId" Type="int" Nullable="false" />
+          <Property Name="Price" Type="decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="EffectiveDate" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Users_KURS_Apartments">
+          <End Role="Apartments_KURS" Type="Self.Apartments_KURS" Multiplicity="0..1" />
+          <End Role="Users_KURS" Type="Self.Users_KURS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Apartments_KURS"><PropertyRef Name="Id" /></Principal>
+            <Dependent Role="Users_KURS"><PropertyRef Name="ApartmentId" /></Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Meters_KURS_Apartment">
+          <End Role="Apartments_KURS" Type="Self.Apartments_KURS" Multiplicity="1" />
+          <End Role="Meters_KURS" Type="Self.Meters_KURS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Apartments_KURS"><PropertyRef Name="Id" /></Principal>
+            <Dependent Role="Meters_KURS"><PropertyRef Name="ApartmentId" /></Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Meters_KURS_Resource">
+          <End Role="Resources_KURS" Type="Self.Resources_KURS" Multiplicity="1" />
+          <End Role="Meters_KURS" Type="Self.Meters_KURS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Resources_KURS"><PropertyRef Name="Id" /></Principal>
+            <Dependent Role="Meters_KURS"><PropertyRef Name="ResourceId" /></Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Readings_KURS_Meter">
+          <End Role="Meters_KURS" Type="Self.Meters_KURS" Multiplicity="1" />
+          <End Role="Readings_KURS" Type="Self.Readings_KURS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Meters_KURS"><PropertyRef Name="Id" /></Principal>
+            <Dependent Role="Readings_KURS"><PropertyRef Name="MeterId" /></Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tariffs_KURS_Resource">
+          <End Role="Resources_KURS" Type="Self.Resources_KURS" Multiplicity="1" />
+          <End Role="Tariffs_KURS" Type="Self.Tariffs_KURS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Resources_KURS"><PropertyRef Name="Id" /></Principal>
+            <Dependent Role="Tariffs_KURS"><PropertyRef Name="ResourceId" /></Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="KursStoreContainer">
+          <EntitySet Name="Apartments_KURS" EntityType="Self.Apartments_KURS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users_KURS" EntityType="Self.Users_KURS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Resources_KURS" EntityType="Self.Resources_KURS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Meters_KURS" EntityType="Self.Meters_KURS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Readings_KURS" EntityType="Self.Readings_KURS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tariffs_KURS" EntityType="Self.Tariffs_KURS" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Users_KURS_Apartments" Association="Self.FK_Users_KURS_Apartments">
+            <End Role="Apartments_KURS" EntitySet="Apartments_KURS" />
+            <End Role="Users_KURS" EntitySet="Users_KURS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Meters_KURS_Apartment" Association="Self.FK_Meters_KURS_Apartment">
+            <End Role="Apartments_KURS" EntitySet="Apartments_KURS" />
+            <End Role="Meters_KURS" EntitySet="Meters_KURS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Meters_KURS_Resource" Association="Self.FK_Meters_KURS_Resource">
+            <End Role="Resources_KURS" EntitySet="Resources_KURS" />
+            <End Role="Meters_KURS" EntitySet="Meters_KURS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Readings_KURS_Meter" Association="Self.FK_Readings_KURS_Meter">
+            <End Role="Meters_KURS" EntitySet="Meters_KURS" />
+            <End Role="Readings_KURS" EntitySet="Readings_KURS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tariffs_KURS_Resource" Association="Self.FK_Tariffs_KURS_Resource">
+            <End Role="Resources_KURS" EntitySet="Resources_KURS" />
+            <End Role="Tariffs_KURS" EntitySet="Tariffs_KURS" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <edmx:ConceptualModels>
+      <Schema Namespace="KursModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Apartments_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Number" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Area" Type="Decimal" Nullable="false" Precision="8" Scale="2" />
+          <Property Name="Residents" Type="Int32" Nullable="false" />
+          <Property Name="Owner" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Tenants" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Users_KURS" Relationship="Self.FK_Users_KURS_Apartments" FromRole="Apartments_KURS" ToRole="Users_KURS" />
+          <NavigationProperty Name="Meters_KURS" Relationship="Self.FK_Meters_KURS_Apartment" FromRole="Apartments_KURS" ToRole="Meters_KURS" />
+        </EntityType>
+        <EntityType Name="Users_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" Nullable="false" MaxLength="14" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="64" FixedLength="false" Unicode="true" />
+          <Property Name="Role" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="ApartmentId" Type="Int32" />
+          <NavigationProperty Name="Apartments_KURS" Relationship="Self.FK_Users_KURS_Apartments" FromRole="Users_KURS" ToRole="Apartments_KURS" />
+        </EntityType>
+        <EntityType Name="Resources_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Unit" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Meters_KURS" Relationship="Self.FK_Meters_KURS_Resource" FromRole="Resources_KURS" ToRole="Meters_KURS" />
+          <NavigationProperty Name="Tariffs_KURS" Relationship="Self.FK_Tariffs_KURS_Resource" FromRole="Resources_KURS" ToRole="Tariffs_KURS" />
+        </EntityType>
+        <EntityType Name="Meters_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ApartmentId" Type="Int32" Nullable="false" />
+          <Property Name="ResourceId" Type="Int32" Nullable="false" />
+          <Property Name="SerialNumber" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="InstallDate" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="Apartments_KURS" Relationship="Self.FK_Meters_KURS_Apartment" FromRole="Meters_KURS" ToRole="Apartments_KURS" />
+          <NavigationProperty Name="Resources_KURS" Relationship="Self.FK_Meters_KURS_Resource" FromRole="Meters_KURS" ToRole="Resources_KURS" />
+          <NavigationProperty Name="Readings_KURS" Relationship="Self.FK_Readings_KURS_Meter" FromRole="Meters_KURS" ToRole="Readings_KURS" />
+        </EntityType>
+        <EntityType Name="Readings_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MeterId" Type="Int32" Nullable="false" />
+          <Property Name="ReadingDate" Type="DateTime" Nullable="false" />
+          <Property Name="Value" Type="Decimal" Nullable="false" Precision="12" Scale="3" />
+          <NavigationProperty Name="Meters_KURS" Relationship="Self.FK_Readings_KURS_Meter" FromRole="Readings_KURS" ToRole="Meters_KURS" />
+        </EntityType>
+        <EntityType Name="Tariffs_KURS">
+          <Key><PropertyRef Name="Id" /></Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ResourceId" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="EffectiveDate" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="Resources_KURS" Relationship="Self.FK_Tariffs_KURS_Resource" FromRole="Tariffs_KURS" ToRole="Resources_KURS" />
+        </EntityType>
+        <Association Name="FK_Users_KURS_Apartments">
+          <End Role="Apartments_KURS" Type="Self.Apartments_KURS" Multiplicity="0..1" />
+          <End Role="Users_KURS" Type="Self.Users_KURS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Apartments_KURS"><PropertyRef Name="Id" /></Principal>
+            <Dependent Role="Users_KURS"><PropertyRef Name="ApartmentId" /></Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Meters_KURS_Apartment">
+          <End Role="Apartments_KURS" Type="Self.Apartments_KURS" Multiplicity="1" />
+          <End Role="Meters_KURS" Type="Self.Meters_KURS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Apartments_KURS"><PropertyRef Name="Id" /></Principal>
+            <Dependent Role="Meters_KURS"><PropertyRef Name="ApartmentId" /></Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Meters_KURS_Resource">
+          <End Role="Resources_KURS" Type="Self.Resources_KURS" Multiplicity="1" />
+          <End Role="Meters_KURS" Type="Self.Meters_KURS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Resources_KURS"><PropertyRef Name="Id" /></Principal>
+            <Dependent Role="Meters_KURS"><PropertyRef Name="ResourceId" /></Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Readings_KURS_Meter">
+          <End Role="Meters_KURS" Type="Self.Meters_KURS" Multiplicity="1" />
+          <End Role="Readings_KURS" Type="Self.Readings_KURS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Meters_KURS"><PropertyRef Name="Id" /></Principal>
+            <Dependent Role="Readings_KURS"><PropertyRef Name="MeterId" /></Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tariffs_KURS_Resource">
+          <End Role="Resources_KURS" Type="Self.Resources_KURS" Multiplicity="1" />
+          <End Role="Tariffs_KURS" Type="Self.Tariffs_KURS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Resources_KURS"><PropertyRef Name="Id" /></Principal>
+            <Dependent Role="Tariffs_KURS"><PropertyRef Name="ResourceId" /></Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="KursDbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Apartments_KURS" EntityType="Self.Apartments_KURS" />
+          <EntitySet Name="Users_KURS" EntityType="Self.Users_KURS" />
+          <EntitySet Name="Resources_KURS" EntityType="Self.Resources_KURS" />
+          <EntitySet Name="Meters_KURS" EntityType="Self.Meters_KURS" />
+          <EntitySet Name="Readings_KURS" EntityType="Self.Readings_KURS" />
+          <EntitySet Name="Tariffs_KURS" EntityType="Self.Tariffs_KURS" />
+          <AssociationSet Name="FK_Users_KURS_Apartments" Association="Self.FK_Users_KURS_Apartments">
+            <End Role="Apartments_KURS" EntitySet="Apartments_KURS" />
+            <End Role="Users_KURS" EntitySet="Users_KURS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Meters_KURS_Apartment" Association="Self.FK_Meters_KURS_Apartment">
+            <End Role="Apartments_KURS" EntitySet="Apartments_KURS" />
+            <End Role="Meters_KURS" EntitySet="Meters_KURS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Meters_KURS_Resource" Association="Self.FK_Meters_KURS_Resource">
+            <End Role="Resources_KURS" EntitySet="Resources_KURS" />
+            <End Role="Meters_KURS" EntitySet="Meters_KURS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Readings_KURS_Meter" Association="Self.FK_Readings_KURS_Meter">
+            <End Role="Meters_KURS" EntitySet="Meters_KURS" />
+            <End Role="Readings_KURS" EntitySet="Readings_KURS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tariffs_KURS_Resource" Association="Self.FK_Tariffs_KURS_Resource">
+            <End Role="Resources_KURS" EntitySet="Resources_KURS" />
+            <End Role="Tariffs_KURS" EntitySet="Tariffs_KURS" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="KursStoreContainer" CdmEntityContainer="KursDbEntities">
+          <EntitySetMapping Name="Apartments_KURS">
+            <EntityTypeMapping TypeName="KursModel.Apartments_KURS">
+              <MappingFragment StoreEntitySet="Apartments_KURS">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Number" ColumnName="Number" />
+                <ScalarProperty Name="Area" ColumnName="Area" />
+                <ScalarProperty Name="Residents" ColumnName="Residents" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="Tenants" ColumnName="Tenants" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users_KURS">
+            <EntityTypeMapping TypeName="KursModel.Users_KURS">
+              <MappingFragment StoreEntitySet="Users_KURS">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="ApartmentId" ColumnName="ApartmentId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Resources_KURS">
+            <EntityTypeMapping TypeName="KursModel.Resources_KURS">
+              <MappingFragment StoreEntitySet="Resources_KURS">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Unit" ColumnName="Unit" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Meters_KURS">
+            <EntityTypeMapping TypeName="KursModel.Meters_KURS">
+              <MappingFragment StoreEntitySet="Meters_KURS">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ApartmentId" ColumnName="ApartmentId" />
+                <ScalarProperty Name="ResourceId" ColumnName="ResourceId" />
+                <ScalarProperty Name="SerialNumber" ColumnName="SerialNumber" />
+                <ScalarProperty Name="InstallDate" ColumnName="InstallDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Readings_KURS">
+            <EntityTypeMapping TypeName="KursModel.Readings_KURS">
+              <MappingFragment StoreEntitySet="Readings_KURS">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="MeterId" ColumnName="MeterId" />
+                <ScalarProperty Name="ReadingDate" ColumnName="ReadingDate" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tariffs_KURS">
+            <EntityTypeMapping TypeName="KursModel.Tariffs_KURS">
+              <MappingFragment StoreEntitySet="Tariffs_KURS">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ResourceId" ColumnName="ResourceId" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="EffectiveDate" ColumnName="EffectiveDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet><DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" /></DesignerInfoPropertySet>
+    </Connection>
+    <Diagrams />
+  </Designer>
+</edmx:Edmx>

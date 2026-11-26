@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="KursStoreContainer" CdmEntityContainer="KursDbEntities">
+    <EntitySetMapping Name="Apartments_KURS">
+      <EntityTypeMapping TypeName="KursModel.Apartments_KURS">
+        <MappingFragment StoreEntitySet="Apartments_KURS">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Number" ColumnName="Number" />
+          <ScalarProperty Name="Area" ColumnName="Area" />
+          <ScalarProperty Name="Residents" ColumnName="Residents" />
+          <ScalarProperty Name="Owner" ColumnName="Owner" />
+          <ScalarProperty Name="Tenants" ColumnName="Tenants" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Users_KURS">
+      <EntityTypeMapping TypeName="KursModel.Users_KURS">
+        <MappingFragment StoreEntitySet="Users_KURS">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="ApartmentId" ColumnName="ApartmentId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Resources_KURS">
+      <EntityTypeMapping TypeName="KursModel.Resources_KURS">
+        <MappingFragment StoreEntitySet="Resources_KURS">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Unit" ColumnName="Unit" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Meters_KURS">
+      <EntityTypeMapping TypeName="KursModel.Meters_KURS">
+        <MappingFragment StoreEntitySet="Meters_KURS">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ApartmentId" ColumnName="ApartmentId" />
+          <ScalarProperty Name="ResourceId" ColumnName="ResourceId" />
+          <ScalarProperty Name="SerialNumber" ColumnName="SerialNumber" />
+          <ScalarProperty Name="InstallDate" ColumnName="InstallDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Readings_KURS">
+      <EntityTypeMapping TypeName="KursModel.Readings_KURS">
+        <MappingFragment StoreEntitySet="Readings_KURS">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="MeterId" ColumnName="MeterId" />
+          <ScalarProperty Name="ReadingDate" ColumnName="ReadingDate" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Tariffs_KURS">
+      <EntityTypeMapping TypeName="KursModel.Tariffs_KURS">
+        <MappingFragment StoreEntitySet="Tariffs_KURS">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ResourceId" ColumnName="ResourceId" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="EffectiveDate" ColumnName="EffectiveDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>
