@@ -1,0 +1,515 @@
+﻿<Window x:Class="Kursovaya_Kostrykin.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Kursovaya_Kostrykin"
+        Title="Энергоучёт — мониторинг и анализ потребления" Height="760" Width="1200"
+        MinHeight="680" MinWidth="1050" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBrush}">
+    <Grid x:Name="RootLayout" Margin="12,10,12,10" Background="{StaticResource WindowBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка: логотип, название, период и роль -->
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="2"/>
+            </Grid.RowDefinitions>
+            <Border Background="{StaticResource HeaderBrush}" BorderBrush="{StaticResource LineBrush}"
+                    BorderThickness="1" Padding="14,10,14,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Image Source="pack://application:,,,/Assets/logo.png" Width="38" Height="38"
+                           Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Энергоучёт" FontSize="17" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextBrush}"/>
+                        <TextBlock Text="Информационно-справочная система учёта энергоресурсов в многоквартирном доме"
+                                   Style="{StaticResource CaptionText}" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource SoftLineBrush}"
+                                BorderThickness="1" CornerRadius="2" Padding="10,5">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7" Height="7" Fill="{StaticResource AccentBrush}"
+                                         VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="HeaderPeriod" Text="Период: сентябрь 2026"
+                                           Style="{StaticResource FieldLabel}"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock x:Name="HeaderRole" Text="Роль: администратор"
+                                   Style="{StaticResource CaptionText}" HorizontalAlignment="Right" Margin="0,5,0,0"/>
+                        <TextBlock x:Name="HeaderApartment" Text="Квартира: —"
+                                   Style="{StaticResource CaptionText}" HorizontalAlignment="Right"
+                                   Margin="0,2,0,0" Visibility="Collapsed"/>
+                        <Button x:Name="BtnLogout" Content="Выйти" Style="{StaticResource QuietButton}"
+                                MinWidth="85" HorizontalAlignment="Right" Margin="0,6,0,0" Click="Logout_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Rectangle Grid.Row="1" Fill="{StaticResource AccentBrush}"/>
+        </Grid>
+
+        <!-- Кнопочная навигация -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,10">
+            <Button x:Name="Nav0" Tag="0" Style="{StaticResource NavButton}" Width="140" Click="Nav_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="01" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" Margin="0,0,8,0"/>
+                    <TextBlock Text="Мониторинг"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="Nav1" Tag="1" Style="{StaticResource NavButton}" Width="180" Margin="6,0,0,0" Click="Nav_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="02" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" Margin="0,0,8,0"/>
+                    <TextBlock Text="Квартиры и счётчики"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="Nav2" Tag="2" Style="{StaticResource NavButton}" Width="135" Margin="6,0,0,0" Click="Nav_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="03" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" Margin="0,0,8,0"/>
+                    <TextBlock Text="Показания"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="Nav3" Tag="3" Style="{StaticResource NavButton}" Width="115" Margin="6,0,0,0" Click="Nav_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="04" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" Margin="0,0,8,0"/>
+                    <TextBlock Text="Тарифы"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="Nav4" Tag="4" Style="{StaticResource NavButton}" Width="115" Margin="6,0,0,0" Click="Nav_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="05" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" Margin="0,0,8,0"/>
+                    <TextBlock Text="Отчёты"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="Nav5" Tag="5" Style="{StaticResource NavButton}" Width="140" Margin="6,0,0,0" Click="Nav_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="06" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" Margin="0,0,8,0"/>
+                    <TextBlock Text="Пользователи"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <TabControl x:Name="MainTabs" Grid.Row="2" Background="Transparent" BorderThickness="0">
+            <TabControl.Template>
+                <ControlTemplate TargetType="TabControl">
+                    <ContentPresenter ContentSource="SelectedContent"/>
+                </ControlTemplate>
+            </TabControl.Template>
+
+            <!-- Мониторинг -->
+            <TabItem>
+                <Grid Margin="2,0,2,4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource SectionHeader}">
+                        <TextBlock Text="Мониторинг потребления" Style="{StaticResource SectionTitle}"/>
+                    </Border>
+
+                    <GroupBox x:Name="MyApartmentPanel" Grid.Row="1" Header="Моя квартира"
+                              Margin="0,0,0,10" Visibility="Collapsed">
+                        <UniformGrid Columns="5" Rows="1" Margin="4,6,4,4">
+                            <StackPanel Margin="0,0,6,0">
+                                <TextBlock Text="Номер" Style="{StaticResource CaptionText}"/>
+                                <TextBlock x:Name="MyApartmentNumber" Text="—" FontSize="16"
+                                           FontWeight="SemiBold" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="6,0,6,0">
+                                <TextBlock Text="Площадь, м²" Style="{StaticResource CaptionText}"/>
+                                <TextBlock x:Name="MyApartmentArea" Text="—" FontSize="16"
+                                           FontWeight="SemiBold" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="6,0,6,0">
+                                <TextBlock Text="Жильцов" Style="{StaticResource CaptionText}"/>
+                                <TextBlock x:Name="MyApartmentResidents" Text="—" FontSize="16"
+                                           FontWeight="SemiBold" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="6,0,6,0">
+                                <TextBlock Text="Собственник" Style="{StaticResource CaptionText}"/>
+                                <TextBlock x:Name="MyApartmentOwner" Text="—" Style="{StaticResource FieldLabel}"
+                                           TextWrapping="Wrap" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="6,0,0,0">
+                                <TextBlock Text="Жильцы" Style="{StaticResource CaptionText}"/>
+                                <TextBlock x:Name="MyApartmentTenants" Text="—" Style="{StaticResource FieldLabel}"
+                                           TextWrapping="Wrap" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </GroupBox>
+
+                    <UniformGrid Grid.Row="2" Columns="4" Rows="1" Margin="0,0,0,10">
+                        <Border Style="{StaticResource Card}" Margin="0,0,6,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="3"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Rectangle Fill="{StaticResource MetricBlueBrush}"/>
+                                <StackPanel Grid.Row="1" Margin="12,8,12,10">
+                                    <TextBlock Text="Квартиры" Style="{StaticResource CaptionText}"/>
+                                    <TextBlock x:Name="KpiApartments" Text="0" FontSize="24" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}" Margin="0,4,0,0"/>
+                                    <TextBlock Text="в управлении" Style="{StaticResource CaptionText}" FontSize="11" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="6,0,6,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="3"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Rectangle Fill="{StaticResource MetricTealBrush}"/>
+                                <StackPanel Grid.Row="1" Margin="12,8,12,10">
+                                    <TextBlock Text="Счётчики" Style="{StaticResource CaptionText}"/>
+                                    <TextBlock x:Name="KpiMeters" Text="0" FontSize="24" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}" Margin="0,4,0,0"/>
+                                    <TextBlock Text="установлено" Style="{StaticResource CaptionText}" FontSize="11" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="6,0,6,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="3"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Rectangle Fill="{StaticResource MetricBrickBrush}"/>
+                                <StackPanel Grid.Row="1" Margin="12,8,12,10">
+                                    <TextBlock Text="Показания" Style="{StaticResource CaptionText}"/>
+                                    <TextBlock x:Name="KpiReadings" Text="0" FontSize="24" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}" Margin="0,4,0,0"/>
+                                    <TextBlock Text="в базе данных" Style="{StaticResource CaptionText}" FontSize="11" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="6,0,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="3"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Rectangle Fill="{StaticResource MetricGreenBrush}"/>
+                                <StackPanel Grid.Row="1" Margin="12,8,12,10">
+                                    <TextBlock Text="Начислено за период" Style="{StaticResource CaptionText}"/>
+                                    <TextBlock x:Name="KpiAmount" Text="0,00" FontSize="24" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}" Margin="0,4,0,0"/>
+                                    <TextBlock Text="рублей" Style="{StaticResource CaptionText}" FontSize="11" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </UniformGrid>
+
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.1*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <GroupBox Grid.Column="0" Header="Расход по ресурсам" Margin="0,0,6,0">
+                            <Grid Margin="4,6,4,4">
+                                <Rectangle Height="1" Fill="{StaticResource SoftLineBrush}" VerticalAlignment="Bottom" Margin="0,70,0,0"/>
+                                <Rectangle Height="1" Fill="{StaticResource SoftLineBrush}" VerticalAlignment="Bottom" Margin="0,140,0,0"/>
+                                <Rectangle Height="1" Fill="{StaticResource SoftLineBrush}" VerticalAlignment="Bottom" Margin="0,210,0,0"/>
+                                <Rectangle Height="1" Fill="{StaticResource LineBrush}" VerticalAlignment="Bottom"/>
+                                <ItemsControl x:Name="BarsList">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Width="115" VerticalAlignment="Stretch" Margin="0,0,18,0">
+                                                <TextBlock Text="{Binding ValueText}" FontSize="14"
+                                                           Foreground="{StaticResource AccentDeepBrush}"
+                                                           HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                                                <Rectangle Height="{Binding BarHeight}" Fill="{Binding ColorBrush}"
+                                                           Width="54" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                                                <TextBlock Text="{Binding Label}" Style="{StaticResource CaptionText}"
+                                                           TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Grid.Column="1" Header="Последние показания" Margin="6,0,0,0">
+                            <DataGrid x:Name="LastReadingsGrid">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Квартира" Binding="{Binding ApartmentNumber}" Width="70"/>
+                                    <DataGridTextColumn Header="Ресурс" Binding="{Binding ResourceName}" Width="*"/>
+                                    <DataGridTextColumn Header="Дата" Binding="{Binding ReadingDate, StringFormat=dd.MM.yyyy}" Width="92"/>
+                                    <DataGridTextColumn Header="Значение" Binding="{Binding Value, StringFormat=N3}" Width="90"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Квартиры и счётчики -->
+            <TabItem>
+                <Grid Margin="2,0,2,4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource SectionHeader}">
+                        <TextBlock Text="Квартиры и счётчики" Style="{StaticResource SectionTitle}"/>
+                    </Border>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button x:Name="BtnAddApartment" Content="Добавить квартиру" Style="{StaticResource PrimaryButton}" Click="AddApartment_Click"/>
+                        <Button x:Name="BtnEditApartment" Content="Изменить" Margin="6,0,0,0" Click="EditApartment_Click"/>
+                        <Button x:Name="BtnDeleteApartment" Content="Удалить" Margin="6,0,0,0" Click="DeleteApartment_Click"/>
+                    </StackPanel>
+
+                    <GroupBox Grid.Row="2" Header="Квартиры">
+                        <DataGrid x:Name="DgApartments">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Номер" Binding="{Binding Number}" Width="90"/>
+                                <DataGridTextColumn Header="Площадь, м²" Binding="{Binding Area, StringFormat=N2}" Width="120"/>
+                                <DataGridTextColumn Header="Жильцов" Binding="{Binding Residents}" Width="80"/>
+                                <DataGridTextColumn Header="Собственник" Binding="{Binding Owner}" Width="150"/>
+                                <DataGridTextColumn Header="Жильцы" Binding="{Binding Tenants}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,8">
+                        <Button x:Name="BtnAddMeter" Content="Добавить счётчик" Style="{StaticResource PrimaryButton}" Click="AddMeter_Click"/>
+                        <Button x:Name="BtnEditMeter" Content="Изменить" Margin="6,0,0,0" Click="EditMeter_Click"/>
+                        <Button x:Name="BtnDeleteMeter" Content="Удалить" Margin="6,0,0,0" Click="DeleteMeter_Click"/>
+                    </StackPanel>
+
+                    <GroupBox Grid.Row="4" Header="Счётчики">
+                        <DataGrid x:Name="DgMeters">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Квартира" Binding="{Binding ApartmentNumber}" Width="100"/>
+                                <DataGridTextColumn Header="Ресурс" Binding="{Binding ResourceName}" Width="*"/>
+                                <DataGridTextColumn Header="Серийный номер" Binding="{Binding SerialNumber}" Width="170"/>
+                                <DataGridTextColumn Header="Дата установки" Binding="{Binding InstallDate, StringFormat=dd.MM.yyyy}" Width="140"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Показания -->
+            <TabItem>
+                <Grid Margin="2,0,2,4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource SectionHeader}">
+                        <TextBlock Text="Показания счётчиков" Style="{StaticResource SectionTitle}"/>
+                    </Border>
+
+                    <GroupBox Grid.Row="1" Header="Фильтр" Margin="0,0,0,10">
+                        <Grid Margin="4,4,4,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Квартира" VerticalAlignment="Center" Margin="0,0,8,0" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="CbApartmentFilter" Grid.Column="1" Height="28" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                            <TextBlock Grid.Column="2" Text="Ресурс" VerticalAlignment="Center" Margin="16,0,8,0" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="CbResourceFilter" Grid.Column="3" Height="28" DisplayMemberPath="Name" SelectedValuePath="Name"/>
+                            <TextBlock Grid.Column="4" Text="С" VerticalAlignment="Center" Margin="16,0,8,0" Style="{StaticResource FieldLabel}"/>
+                            <DatePicker x:Name="DpFrom" Grid.Column="5" Height="28"/>
+                            <TextBlock Grid.Column="6" Text="ПО" VerticalAlignment="Center" Margin="16,0,8,0" Style="{StaticResource FieldLabel}"/>
+                            <DatePicker x:Name="DpTo" Grid.Column="7" Height="28"/>
+                            <Button x:Name="BtnApplyFilter" Grid.Column="8" Content="Применить" Width="110"
+                                    HorizontalAlignment="Right" Click="ApplyFilter_Click"/>
+                        </Grid>
+                    </GroupBox>
+
+                    <GroupBox Grid.Row="2" Header="Журнал показаний">
+                        <DataGrid x:Name="DgReadings">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Квартира" Binding="{Binding ApartmentNumber}" Width="90"/>
+                                <DataGridTextColumn Header="Ресурс" Binding="{Binding ResourceName}" Width="*"/>
+                                <DataGridTextColumn Header="Дата" Binding="{Binding ReadingDate, StringFormat=dd.MM.yyyy}" Width="120"/>
+                                <DataGridTextColumn Header="Показание" Binding="{Binding Value, StringFormat=N3}" Width="120"/>
+                                <DataGridTextColumn Header="Расход" Binding="{Binding Usage, StringFormat=N3}" Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button x:Name="BtnAddReading" Content="Добавить показание" Style="{StaticResource PrimaryButton}" Click="AddReading_Click"/>
+                        <Button x:Name="BtnEditReading" Content="Изменить" Margin="6,0,0,0" Click="EditReading_Click"/>
+                        <Button x:Name="BtnDeleteReading" Content="Удалить" Margin="6,0,0,0" Click="DeleteReading_Click"/>
+                        <TextBlock x:Name="FilterInfo" Style="{StaticResource CaptionText}" VerticalAlignment="Center" Margin="18,0,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Тарифы -->
+            <TabItem>
+                <Grid Margin="2,0,2,4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource SectionHeader}">
+                        <TextBlock Text="Тарифы на ресурсы" Style="{StaticResource SectionTitle}"/>
+                    </Border>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="BtnAddTariff" Content="Добавить тариф" Style="{StaticResource PrimaryButton}" Click="AddTariff_Click"/>
+                        <Button x:Name="BtnEditTariff" Content="Изменить" Margin="6,0,0,0" Click="EditTariff_Click"/>
+                        <Button x:Name="BtnDeleteTariff" Content="Удалить" Margin="6,0,0,0" Click="DeleteTariff_Click"/>
+                    </StackPanel>
+
+                    <GroupBox Grid.Row="2" Header="Действующие тарифы">
+                        <DataGrid x:Name="DgTariffs">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Ресурс" Binding="{Binding ResourceName}" Width="*"/>
+                                <DataGridTextColumn Header="Цена, руб." Binding="{Binding Price, StringFormat=N2}" Width="150"/>
+                                <DataGridTextColumn Header="Дата действия" Binding="{Binding EffectiveDate, StringFormat=dd.MM.yyyy}" Width="170"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Отчёты -->
+            <TabItem>
+                <Grid Margin="2,0,2,4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource SectionHeader}">
+                        <TextBlock Text="Отчёт по начислениям" Style="{StaticResource SectionTitle}"/>
+                    </Border>
+
+                    <GroupBox Grid.Row="1" Header="Параметры отчёта" Margin="0,0,0,10">
+                        <Grid Margin="4,4,4,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="С" VerticalAlignment="Center" Margin="0,0,8,0" Style="{StaticResource FieldLabel}"/>
+                            <DatePicker x:Name="DpReportFrom" Grid.Column="1" Height="28"/>
+                            <TextBlock Grid.Column="2" Text="ПО" VerticalAlignment="Center" Margin="16,0,8,0" Style="{StaticResource FieldLabel}"/>
+                            <DatePicker x:Name="DpReportTo" Grid.Column="3" Height="28"/>
+                            <TextBlock Grid.Column="4" Text="Квартира" VerticalAlignment="Center" Margin="16,0,8,0" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="CbReportApartment" Grid.Column="5" Height="28" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                            <StackPanel Grid.Column="6" Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="BtnBuildReport" Content="Сформировать" Width="120" Style="{StaticResource PrimaryButton}" Click="BuildReport_Click"/>
+                                <Button x:Name="BtnExportReport" Content="Экспорт CSV" Width="110" Margin="6,0,0,0" Click="ExportReport_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </GroupBox>
+
+                    <GroupBox Grid.Row="2" Header="Результат">
+                        <DataGrid x:Name="DgReport">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Квартира" Binding="{Binding ApartmentNumber}" Width="90"/>
+                                <DataGridTextColumn Header="Ресурс" Binding="{Binding ResourceName}" Width="*"/>
+                                <DataGridTextColumn Header="Ед." Binding="{Binding Unit}" Width="70"/>
+                                <DataGridTextColumn Header="Дата" Binding="{Binding ReadingDate, StringFormat=dd.MM.yyyy}" Width="110"/>
+                                <DataGridTextColumn Header="Расход" Binding="{Binding Usage, StringFormat=N3}" Width="100"/>
+                                <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat=N2}" Width="100"/>
+                                <DataGridTextColumn Header="Сумма, руб." Binding="{Binding Amount, StringFormat=N2}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+
+                    <Border Grid.Row="3" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource SoftLineBrush}"
+                            BorderThickness="1" Margin="0,10,0,0" Padding="12,8">
+                        <Grid>
+                            <Rectangle Width="3" HorizontalAlignment="Left" Fill="{StaticResource MetricGreenBrush}"/>
+                            <StackPanel Orientation="Horizontal" Margin="12,0,0,0">
+                                <TextBlock Text="Итого к оплате, руб.:" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="ReportTotal" Text="0,00" FontSize="16" FontWeight="SemiBold"
+                                           Foreground="{StaticResource AccentDeepBrush}" Margin="12,-1,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Пользователи и роли -->
+            <TabItem x:Name="UsersTab">
+                <Grid Margin="2,0,2,4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource SectionHeader}">
+                        <TextBlock Text="Пользователи и роли" Style="{StaticResource SectionTitle}"/>
+                    </Border>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="BtnAddUser" Content="Добавить" Style="{StaticResource PrimaryButton}" Click="AddUser_Click"/>
+                        <Button x:Name="BtnEditUser" Content="Изменить" Margin="6,0,0,0" Click="EditUser_Click"/>
+                        <Button x:Name="BtnAssignRole" Content="Назначить роль" Margin="6,0,0,0" Click="AssignRole_Click"/>
+                        <Button x:Name="BtnDeleteUser" Content="Удалить" Margin="6,0,0,0" Click="DeleteUser_Click"/>
+                    </StackPanel>
+
+                    <GroupBox Grid.Row="2" Header="Учётные записи">
+                        <DataGrid x:Name="DgUsers">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="*"/>
+                                <DataGridTextColumn Header="Роль" Binding="{Binding Role}" Width="150"/>
+                                <DataGridTextColumn Header="Квартира" Binding="{Binding ApartmentNumber}" Width="100"/>
+                                <DataGridCheckBoxColumn Header="Активна" Binding="{Binding IsActive}" Width="90" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Источник" Binding="{Binding Source}" Width="130"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
